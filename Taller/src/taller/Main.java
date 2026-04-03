@@ -5,8 +5,8 @@ package taller;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.Scanner;
+import java.io.PrintWriter;
 
 public class Main {
 	
@@ -103,8 +103,11 @@ public class Main {
 		}
 	}
 	
-	public static void main(String[] args) throws IOException {
+
+	
 		
+	public static void main(String[] args) throws IOException {
+			
 		int q = 0;
 		int actividad = 0;
 		int analisis = 0;
@@ -152,6 +155,7 @@ public class Main {
 
 		    cantRegistros = cantRegistros + 1;
 		}
+			
 		while (q != 3) {
 		    q = valorMenu();
 			
@@ -171,61 +175,151 @@ public class Main {
 						if (contraseña.equals(contraseñas[x])) {
 				            System.out.println("Acceso completo!");
 				            System.out.println();
-						}
-						
-						while (actividad != 5) {
-				            System.out.println("Bienvenido " + usuarios[x] + "!");
-				            System.out.println();
-				            System.out.println("Que deseas realizar?");
-				            System.out.println();
-			                menu2();
-			                actividad = valorActividad();
-			                
-			                switch (actividad) {
-			                
-			                case 1:
-			                	if (cantRegistros < 300) {
-			                        System.out.print("Ingrese la fecha: ");
-			                        String nuevaFecha = scanner.nextLine();
+				            
 
-			                        System.out.print("Ingrese las horas: ");
-			                        int nuevasHoras = Integer.parseInt(scanner.nextLine());
+				            
+				            
+				            
+				            while (actividad != 5) {
+					            System.out.println("Bienvenido " + usuarios[x] + "!");
+					            System.out.println();
+					            System.out.println("Que deseas realizar?");
+					            System.out.println();
+				                menu2();
+				                actividad = valorActividad();
+				                
+				                switch (actividad) {
+				                
+				                case 1:
+				                	if (cantRegistros < 300) {
+				                        System.out.print("Ingrese la fecha: ");
+				                        String nuevaFecha = scanner.nextLine();
 
-			                        System.out.print("Ingrese la actividad: ");
-			                        String nuevaActividad = scanner.nextLine();
+				                        System.out.print("Ingrese las horas: ");
+				                        int nuevasHoras = Integer.parseInt(scanner.nextLine());
 
-			                        usuarioReg[cantRegistros] = usuarios[x];
-			                        fechaReg[cantRegistros] = nuevaFecha;
-			                        horasReg[cantRegistros] = nuevasHoras;
-			                        actividadReg[cantRegistros] = nuevaActividad;
+				                        System.out.print("Ingrese la actividad: ");
+				                        String nuevaActividad = scanner.nextLine();
 
-			                        cantRegistros = cantRegistros + 1;
+				                        usuarioReg[cantRegistros] = usuarios[x];
+				                        fechaReg[cantRegistros] = nuevaFecha;
+				                        horasReg[cantRegistros] = nuevasHoras;
+				                        actividadReg[cantRegistros] = nuevaActividad;
 
-			                        System.out.println("Actividad registrada correctamente.");
-			                    } else {
-			                        System.out.println("No hay espacio para registrar mas actividades.");
-			                    }
-			                	
-			                	PrintWriter pw = new PrintWriter("Registros.txt");
+				                        cantRegistros = cantRegistros + 1;
 
-			                	for (int j = 0; j < cantRegistros; j++) {
+				                        System.out.println("Actividad registrada correctamente.");
+				                    } else {
+				                        System.out.println("No hay espacio para registrar mas actividades.");
+				                    }
+				                	
+				                	PrintWriter pw = new PrintWriter("Registros.txt");
 
-			                	    pw.println(usuarioReg[j] + ";" +fechaReg[j] + ";" +horasReg[j] + ";" +actividadReg[j]);
-			                	}
-			                	pw.close();
-			                    break;
-			                    
-			                case 2:
-			                	
-			                    int[] pos = new int[300];
-			                    int cont = 1;
-			                    int opcion = -1;
+				                	for (int j = 0; j < cantRegistros; j++) {
 
-			                    System.out.println("Cual actividad deseas modificar?");
+				                	    pw.println(usuarioReg[j] + ";" +fechaReg[j] + ";" +horasReg[j] + ";" +actividadReg[j]);
+				                	}
+				                	pw.close();
+				                    break;
+				                    
+				                case 2:
+				                	
+				                    int[] pos = new int[300];
+				                    int cont = 1;
+				                    int opcion = -1;
+
+				                    System.out.println("Cual actividad deseas modificar?");
+				                    System.out.println();
+				                    System.out.println("0) Regresar.");
+
+				                    for (int y = 0; y < cantRegistros; y++) {
+				                        if (usuarioReg[y].equalsIgnoreCase(usuarios[x])) {
+				                            System.out.println(cont + ") " + usuarioReg[y] + ";" + fechaReg[y] + ";" + horasReg[y] + ";" + actividadReg[y]);
+				                            pos[cont] = y;
+				                            cont++;
+				                        }
+				                    }
+
+				                    System.out.println();
+				                    System.out.print("> ");
+				                    opcion = Integer.parseInt(scanner.nextLine());
+
+				                    if (opcion == 0) {
+				                        System.out.println();
+				                    }
+				                    else if (opcion > 0 && opcion < cont) {
+
+				                        int real = pos[opcion];
+				                        int opcion2 = -1;
+
+				                        System.out.println();
+				                        System.out.println("Que deseas modificar?");
+				                        System.out.println();
+				                        System.out.println("0) Regresar.");
+				                        System.out.println("1) Fecha");
+				                        System.out.println("2) Duración");
+				                        System.out.println("3) Tipo de actividad");
+				                        System.out.println();
+				                        System.out.print("> ");
+				                        opcion2 = Integer.parseInt(scanner.nextLine());
+
+				                        switch (opcion2) {
+
+
+				                case 1:
+		                            System.out.print("Ingrese nueva fecha: ");
+		                            fechaReg[real] = scanner.nextLine();
+		                            System.out.println();
+		                            System.out.println("Actividad modificada con exito!");
+		                            System.out.println();
+		                            break;
+
+		                        case 2:
+		                            System.out.print("Ingrese nueva duracion: ");
+		                            horasReg[real] = Integer.parseInt(scanner.nextLine());
+		                            System.out.println();
+		                            System.out.println("Actividad modificada con exito!");
+		                            System.out.println();
+		                            break;
+
+		                        case 3:
+		                            System.out.print("Ingrese nuevo tipo de actividad: ");
+		                            actividadReg[real] = scanner.nextLine();
+		                            System.out.println();
+		                            System.out.println("Actividad modificada con exito!");
+		                            System.out.println();
+		                            break;
+
+		                        default:
+		                            System.out.println("Opcion invalida.");
+		                        }
+
+		                    } else {
+		                        System.out.println("Opcion invalida.");
+		                    }
+				                    
+		                	pw = new PrintWriter("Registros.txt");
+
+		                	for (int j = 0; j < cantRegistros; j++) {
+
+		                	    pw.println(usuarioReg[j] + ";" +fechaReg[j] + ";" +horasReg[j] + ";" +actividadReg[j]);
+		                	}
+		                	pw.close();
+		                	
+		                    break;
+		                    
+			                case 3:
+
+			                    pos = new int[300];
+			                    cont = 1;
+			                    opcion = -1;
+
+			                    System.out.println("Cual actividad deseas eliminar?");
 			                    System.out.println();
 			                    System.out.println("0) Regresar.");
 
 			                    for (int y = 0; y < cantRegistros; y++) {
+			                    	
 			                        if (usuarioReg[y].equalsIgnoreCase(usuarios[x])) {
 			                            System.out.println(cont + ") " + usuarioReg[y] + ";" + fechaReg[y] + ";" + horasReg[y] + ";" + actividadReg[y]);
 			                            pos[cont] = y;
@@ -233,94 +327,249 @@ public class Main {
 			                        }
 			                    }
 
-			                    System.out.println();
-			                    System.out.print("> ");
-			                    opcion = Integer.parseInt(scanner.nextLine());
-
-			                    if (opcion == 0) {
-			                        System.out.println();
-			                    }
-			                    else if (opcion > 0 && opcion < cont) {
-
-			                        int real = pos[opcion];
-			                        int opcion2 = -1;
+			                    if (cont == 1) {
 
 			                        System.out.println();
-			                        System.out.println("Que deseas modificar?");
-			                        System.out.println();
-			                        System.out.println("0) Regresar.");
-			                        System.out.println("1) Fecha");
-			                        System.out.println("2) Duración");
-			                        System.out.println("3) Tipo de actividad");
+			                        System.out.println("No tienes actividades registradas.");
+
+			                    } else {
+
 			                        System.out.println();
 			                        System.out.print("> ");
-			                        opcion2 = Integer.parseInt(scanner.nextLine());
+			                        opcion = Integer.parseInt(scanner.nextLine());
 
-			                        switch (opcion2) {
+			                        if (opcion == 0) {
+			                        	
+			                        } else if (opcion > 0 && opcion < cont) {
 
+			                            int real = pos[opcion];
 
-			                case 1:
-	                            System.out.print("Ingrese nueva fecha: ");
-	                            fechaReg[real] = scanner.nextLine();
-	                            System.out.println();
-	                            System.out.println("Actividad modificada con exito!");
-	                            System.out.println();
-	                            break;
+			     
+			                            for (int l = real; l < cantRegistros - 1; l++) {
 
-	                        case 2:
-	                            System.out.print("Ingrese nueva duracion: ");
-	                            horasReg[real] = Integer.parseInt(scanner.nextLine());
-	                            System.out.println();
-	                            System.out.println("Actividad modificada con exito!");
-	                            System.out.println();
-	                            break;
+			                                usuarioReg[l] = usuarioReg[l + 1];
+			                                fechaReg[l] = fechaReg[l + 1];
+			                                horasReg[l] = horasReg[l + 1];
+			                                actividadReg[l] = actividadReg[l + 1];
 
-	                        case 3:
-	                            System.out.print("Ingrese nuevo tipo de actividad: ");
-	                            actividadReg[real] = scanner.nextLine();
-	                            System.out.println();
-	                            System.out.println("Actividad modificada con exito!");
-	                            System.out.println();
-	                            break;
+			                            }
 
-	                        default:
-	                            System.out.println("Opcion invalida.");
-	                        }
+			                            cantRegistros--;
+			                            
+					                	pw = new PrintWriter("Registros.txt");
 
-	                    } else {
-	                        System.out.println("Opcion invalida.");
-	                    }
-			                    
-	                	pw = new PrintWriter("Registros.txt");
+					                	for (int j = 0; j < cantRegistros; j++) {
 
-	                	for (int j = 0; j < cantRegistros; j++) {
+					                	    pw.println(usuarioReg[j] + ";" +fechaReg[j] + ";" +horasReg[j] + ";" +actividadReg[j]);
+					                	}
+					                	pw.close();
 
-	                	    pw.println(usuarioReg[j] + ";" +fechaReg[j] + ";" +horasReg[j] + ";" +actividadReg[j]);
-	                	}
-	                	pw.close();
-	                	
-	                    break;
+			                            System.out.println();
+			                            System.out.println("Actividad eliminada con exito!");
+			                            System.out.println();
 
-			                }
-						}
-			                    
+			                        } else {
 
+			                            System.out.println("Opcion invalida.");
+			                        }
+			                    }
+			                    break;
+				                
+			                case 4:
+
+			                    System.out.print("Ingrese su contraseña actual: ");
+			                    String actual = scanner.nextLine();
+
+			                    if (actual.equals(contraseñas[x])) {
+
+			                        System.out.print("Ingrese nueva contraseña: ");
+			                        String nueva = scanner.nextLine();
+
+			                        System.out.print("Confirme nueva contraseña: ");
+			                        String confirmar = scanner.nextLine();
+
+			                        if (nueva.equals(confirmar)) {
+
+			                            contraseñas[x] = nueva;
+			                            
+				                	pw = new PrintWriter("Usuarios.txt");
+
+				                	for (int j = 0; j < usuarios.length; j++) {
+
+				                	    pw.println(usuarios[j] + "," +contraseñas[j]);
+				                	}
+				                	pw.close();
+     
+		                            System.out.println();
+		                            System.out.println("Contraseña modificada con exito!");
+		                            System.out.println();
+
+			                        } else {
+
+			                            System.out.println();
+			                            System.out.println("Las contraseñas no coinciden.");
+			                        }
+
+			                    } else {
+
+			                        System.out.println();
+			                        System.out.println("Contraseña incorrecta.");
+
+			                    }
+			                    break;
+				                }
+				            }
+				            
+				        } else {
+				            System.out.println("Contraseña incorrecta");
+				        }
+	
+				        break;		
+					}
+					
+					if (x == 2) {
+						System.out.println("Usuario no existe");
 					}
 				}
+				break;
+				
+			case 2:
+				analisis = 0;
+				
+				
+				while (analisis != 5) {
+					menuAnalisis();
+
+					analisis = valorAnalisis();
+	            	
+	            	switch (analisis) {
+	            	
+	            	case 1:
+
+	            	    String actividadMayor = "";
+	            	    int horasMayor = 0;
+
+	            	    for (int l= 0; l < cantRegistros; l++) {
+
+	            	        String actividadActual = actividadReg[l];
+	            	        int sumaHoras = 0;
+
+	            	        for (int j = 0; j < cantRegistros; j++) {
+
+	            	            if (actividadReg[j].equalsIgnoreCase(actividadActual)) {
+	            	                sumaHoras = sumaHoras + horasReg[j];
+	            	            }
+	            	        }
+
+	            	        if (sumaHoras > horasMayor) {
+	            	            horasMayor = sumaHoras;
+	            	            actividadMayor = actividadActual;
+	            	        }
+	            	    }
+
+	            	    System.out.println();
+	            	    System.out.println("Actividad mas realizada:");
+	            	    System.out.println();
+	            	    System.out.println("* " + actividadMayor + " -> con " + horasMayor + " horas registradas");
+	            	    System.out.println();
+
+	            	    break;
+	            	    
+	            	case 2:
+
+	            	    System.out.println();
+	            	    System.out.println("Actividades mas realizadas por cada usuario:");
+	            	    System.out.println();
+
+	            	    for (int l = 0; l < usuarios.length; l++) {
+
+	            	        String actividadMayorUser = "";
+	            	        int horasMayorUser = 0;
+
+	            	        for (int j = 0; j < cantRegistros; j++) {
+
+	            	            if (usuarioReg[j].equalsIgnoreCase(usuarios[l])) {
+
+	            	                String actividadActual = actividadReg[j];
+	            	                int sumaHoras = 0;
+
+	            	                for (int k = 0; k < cantRegistros; k++) {
+
+	            	                    if (usuarioReg[k].equalsIgnoreCase(usuarios[l]) &&
+	            	                        actividadReg[k].equalsIgnoreCase(actividadActual)) {
+
+	            	                        sumaHoras = sumaHoras + horasReg[k];
+	            	                    }
+	            	                }
+
+	            	                if (sumaHoras > horasMayorUser) {
+	            	                    horasMayorUser = sumaHoras;
+	            	                    actividadMayorUser = actividadActual;
+	            	                }
+	            	            }
+	            	        }
+
+	            	        System.out.println("* " + usuarios[l] + " -> " + actividadMayorUser + " -> con " + horasMayorUser + " horas registradas");
+	            	    }
+
+	            	    System.out.println();
+
+	            	    break;
+	            	case 3:
+
+	            	    String usuarioMayor = "";
+	            	    int horasMayorUsuario = 0;
+
+	            	    for (int l = 0; l < usuarios.length; l++) {
+
+	            	        int sumaHoras = 0;
+
+	            	        for (int j = 0; j < cantRegistros; j++) {
+
+	            	            if (usuarioReg[j].equalsIgnoreCase(usuarios[l])) {
+	            	                sumaHoras = sumaHoras + horasReg[j];
+	            	            }
+	            	        }
+
+	            	        if (sumaHoras > horasMayorUsuario) {
+	            	            horasMayorUsuario = sumaHoras;
+	            	            usuarioMayor = usuarios[l];
+	            	        }
+	            	    }
+
+	            	    System.out.println();
+	            	    System.out.println("Usuario con mayor procastinacion:");
+	            	    System.out.println();
+	            	    System.out.println("* " + usuarioMayor + " -> con " + horasMayorUsuario + " horas registradas");
+	            	    System.out.println();
+
+	            	    break;
+	            	    
+	            	case 4:
+
+	            	    System.out.println();
+	            	    System.out.println("Todas las actividades registradas:");
+	            	    System.out.println();
+
+	            	    for (int l = 0; l < cantRegistros; l++) {
+
+	            	        System.out.println(usuarioReg[l] + ";" +fechaReg[l] + ";" +horasReg[l] + ";" +actividadReg[l]);
+	            	    }
+
+	            	    System.out.println();
+
+	            	    break;
+	            	}
+	            }			
+				break;
 			}
-		}
-				            
+		}			
 
 	scanner.close();
 	archivo.close();
 	archivoReg.close();
+	
 	}
-
 	
 }
-
-
-	
-	
-
 
